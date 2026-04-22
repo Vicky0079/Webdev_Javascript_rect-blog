@@ -1,0 +1,92 @@
+/* ================= ROOT THEME ================= */
+:root {
+    --bg-main: linear-gradient(135deg, #141e30, #243b55);
+    --nav-bg: rgba(255, 255, 255, 0.05);
+    --text-color: #ffffff;
+    --accent: #00e5ff;
+}
+
+/* Light mode toggle */
+.light {
+    --bg-main: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    --nav-bg: rgba(0, 0, 0, 0.05);
+    --text-color: #111;
+    --accent: #ff5722;
+}
+
+/* ================= BODY BACKGROUND ================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg-main);
+    height: 100vh;
+    transition: background 0.5s ease;
+}
+
+/* ================= NAVBAR ================= */
+div {
+    backdrop-filter: blur(12px);
+    background: var(--nav-bg);
+    padding: 15px 0;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ================= MENU ================= */
+ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 0;
+    padding: 0;
+}
+
+/* ================= LINKS ================= */
+ul a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 18px;
+    font-weight: 500;
+    padding: 6px 0;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+/* ================= UNDERLINE EFFECT ================= */
+ul a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+/* ================= HOVER ================= */
+ul a:hover {
+    color: var(--accent);
+    transform: translateY(-4px);
+    text-shadow: 0 0 10px var(--accent);
+}
+
+ul a:hover::after {
+    width: 100%;
+}
+
+/* ================= CLICK EFFECT ================= */
+ul a:active {
+    transform: scale(0.92);
+    opacity: 0.7;
+}
+
+/* ================= SMOOTH GLOBAL ================= */
+* {
+    box-sizing: border-box;
+    transition: all 0.25s ease-in-out;
+}
